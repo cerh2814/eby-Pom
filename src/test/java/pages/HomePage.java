@@ -2,8 +2,7 @@ package pages;
 
 import common.BasePage;
 import org.openqa.selenium.WebDriver;
-
-
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class HomePage extends BasePage {
 
@@ -12,6 +11,7 @@ public class HomePage extends BasePage {
     }
 
     public void abrirPaginaPrincipal() {
+
         driver.get("https://public.test.prestamype.com");
     }
 

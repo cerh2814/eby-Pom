@@ -8,9 +8,13 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import java.time.Duration;
 
 public class BasePage {
-    protected static WebDriver driver;
+    protected WebDriver driver;
 
+    public BasePage(WebDriver driver) {
+        this.driver = driver;
+    }
     public void openBrowserAndNavigate(String url, String browser) {
+
         if (browser.equalsIgnoreCase("chrome")) {
             WebDriverManager.chromedriver().setup();
             driver = new ChromeDriver();
@@ -31,14 +35,12 @@ public class BasePage {
 
     }
 
+    public void windowMaximize() {
+        driver.manage().window().maximize();
+    }
+
     public void closeBrowser() {
-        try {
-            if (driver != null) {
-                driver.quit();
-            }
-        } catch (Exception e) {
-            System.err.println("Error al cerrar el navegador: " + e.getMessage());
-        }
+       driver.quit();
     }
 
 
