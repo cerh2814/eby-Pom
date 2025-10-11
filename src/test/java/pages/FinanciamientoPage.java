@@ -1,6 +1,7 @@
 package pages;
 
 import common.BasePage;
+import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -40,4 +41,30 @@ public class FinanciamientoPage extends BasePage {
         dolar.click();
 
     }
+
+    public void precalificaAhora() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement precalificaBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"__layout\"]/div/div[2]/section/section[1]/div/div[2]/div/div/div/div/div/div/button")));
+        precalificaBtn.click();
+    }
+
+    public void ingresardatos(String dni, String email, String telefono, String otrotelefono) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement dniField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("document")));
+        dniField.sendKeys("85785555");
+
+        WebElement emailField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("email")));
+        emailField.sendKeys("uno@yopmail.com");
+
+        WebElement telefonoField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("phone")));
+        telefonoField.sendKeys("855555555");
+
+        WebElement otrotelefonoField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("phone_second")));
+        otrotelefonoField.sendKeys("855555555");
+
+
+    }
+
+
+
 }

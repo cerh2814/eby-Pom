@@ -47,5 +47,19 @@ public class FinanciamientoStep {
         finan.changedolar();
         finan.editmont();
     }
+    @Then("precalifica ahora")
+    public void precalifica_ahora() {
+       finan.precalificaAhora();
+    }
+
+    @Then("ingresar {string}, {string}, {string}, {string}")
+    public void ingresar(String dni, String email, String telefono, String otrotelefono) {
+        finan.ingresardatos(dni,email,telefono,otrotelefono);
+
+    }
+
+
+
+
 
 }

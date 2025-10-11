@@ -13,4 +13,6 @@ Feature: Financiamiento de usuario
     When select la opcion financiamiento
     Then click en precalifica ahora
     Then edita monto en dolares
+    * precalifica ahora
+    * ingresar "<dni>", "<email>", "<telefono>", "<otrotelefonp>"
 
